@@ -21,6 +21,7 @@ on:
   pull_request:
   push:
     branches:
+      - windows_hdf5_mpi
       - master
       - release_[0-9]+
     tags:

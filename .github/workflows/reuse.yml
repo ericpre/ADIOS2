@@ -7,6 +7,7 @@ name: REUSE Compliance
 on:
   push:
     branches:
+      - windows_hdf5_mpi
       - master
       - 'release*'
   pull_request:
