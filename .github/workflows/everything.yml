@@ -31,9 +31,9 @@
 name: GitHub Actions
 
 on:
+  workflow_dispatch:
   push:
     branches:
-      - windows_hdf5_mpi
       - master
       - 'release*'
   pull_request:
@@ -467,7 +467,7 @@ jobs:
           name: ci-docker ${{ matrix.baseos }} ${{ github.sha }}
           path: ci-docker.tar
       - name: Push image to Docker Hub
-        if: github.event_name == 'push' && github.repository == 'ornladios/ADIOS2'
+        if: github.event_name == 'push'
         env:
           DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
           DOCKERHUB_PASSWORD: ${{ secrets.DOCKERHUB_PASSWORD }}
@@ -527,7 +527,7 @@ jobs:
           name: ci-apptainer ${{ matrix.baseos }} ${{ github.sha }}
           path: adios2-ci.sif
       - name: Push image to GHCR
-        if: github.event_name == 'push' && github.repository == 'ornladios/ADIOS2'
+        if: github.event_name == 'push'
         run: |
             apptainer remote login \
                 --username="${{ github.actor }}" \
