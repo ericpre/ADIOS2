@@ -46,10 +46,7 @@ HDF5Common::MPI_API HDF5Common_MPI_API_Impl = {&init, &set_dxpl_mpio};
 
 void SetHDF5Common_MPI_API(HDF5Common::MPI_API const *api);
 
-void RegisterHDF5Common_MPI_API()
-{
-    SetHDF5Common_MPI_API(&HDF5Common_MPI_API_Impl);
-}
+void RegisterHDF5Common_MPI_API() { SetHDF5Common_MPI_API(&HDF5Common_MPI_API_Impl); }
 
 } // namespace interop
 } // end namespace adios2
