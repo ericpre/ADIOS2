@@ -139,13 +139,25 @@ echo "::group::Environment"
 env | sort
 echo "::endgroup::"
 
+# Windows packages may provide activation hooks only for cmd.exe.  conda run
+# activates those hooks for CTest and its child processes.
+CTEST_COMMAND=("${CTEST}")
+if [[ "${GH_YML_BASE_OS}" == "Windows" ]]
+then
+  if [[ "${CTEST}" == /* ]]
+  then
+    CTEST="$(cygpath -w "${CTEST}")"
+  fi
+  CTEST_COMMAND=(conda run --no-capture-output -n adios2 -- "${CTEST}")
+fi
+
 echo "::group::CTest version"
-"${CTEST}" --version
+"${CTEST_COMMAND[@]}" --version
 echo "::endgroup::"
 
 echo "::group::Execute job step"
 # shellcheck disable=SC2086
-"${CTEST}" -VV -S "${CTEST_SCRIPT}" -Ddashboard_full=OFF ${CTEST_STEP_ARGS}
+"${CTEST_COMMAND[@]}" -VV -S "${CTEST_SCRIPT}" -Ddashboard_full=OFF ${CTEST_STEP_ARGS}
 RET=$?
 echo "::endgroup::"
 
